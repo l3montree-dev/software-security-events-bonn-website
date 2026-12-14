@@ -151,6 +151,7 @@ export const EVENT: EventConfig = {
         imageUrl: '/profilbild_sebastian_bergmann.jpg',
         topic: TALK_LLM_SECURITY.title,
         topicSubtitle: TALK_LLM_SECURITY.subtitle,
+        pdfFile: '/pdfs/finden-ist-billig-beheben-nicht.pdf',
         links: [
           {
             href: 'https://github.com/sebastianbergmann/phpunit',
@@ -192,6 +193,8 @@ export const EVENT: EventConfig = {
         // Foto: Universität Bonn, © Max Waidhas
         imageUrl: '/profilbild_marc_ohm.jpg',
         topic: TALK_SUPPLY_CHAIN.title,
+        pdfFile:
+          '/pdfs/Software-supply-chain-security-marc-ohm-oss-night_2026.pdf',
         links: [
           {
             href: 'https://www.fkie.fraunhofer.de/',
@@ -212,6 +215,8 @@ export const EVENT: EventConfig = {
         imageUrl: '/profilbild_sebastian_kawelke.jpeg',
         topic: TALK_VULN_ASSESSMENT.title,
         topicSubtitle: TALK_VULN_ASSESSMENT.subtitle,
+        pdfFile:
+          '/pdfs/2026_12_11_TLP_Clear_OSS-Bonn_VEX_betroffen_oder_nicht.pdf',
         links: [
           {
             href: 'https://github.com/l3montree-dev/devguard',
