@@ -1,13 +1,11 @@
 import { EVENT } from './event'
 import type { EventConfig } from './types'
-import { CYBER_DEFENCE_2 } from './upcoming/cyber-defence-2'
 
 // Upcoming events, soonest first. The first one is the landing page "/" and is
 // shown as "Nächstes Event" in the header. Once an event has taken place, move
 // it to PAST_EVENT_LINKS (and its config to src/config/archive/).
 export const UPCOMING_EVENTS: Array<{ href: string; event: EventConfig }> = [
   { href: '/', event: EVENT },
-  { href: '/cyber-defence-2', event: CYBER_DEFENCE_2 },
 ]
 
 // Past event pages, newest first.
@@ -16,6 +14,11 @@ export const PAST_EVENT_LINKS: Array<{
   label: string
   date: string
 }> = [
+  {
+    href: '/oss-tech-night',
+    label: 'OSS-Tech-Night',
+    date: 'Freitag, 11. Dezember 2026',
+  },
   {
     href: '/oss-meetup',
     label: 'OSS Meetup Bonn',

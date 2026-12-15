@@ -36,6 +36,9 @@ function LogoList({
 
 export function Sponsors({ event }: { event: EventConfig }) {
   const t = LABELS[event.lang]
+  // Partners of this event are not repeated as past partners
+  const current = new Set(event.partners.map((l) => l.href + l.src))
+  const pastPartners = PAST_PARTNERS.filter((l) => !current.has(l.href + l.src))
 
   return (
     <section
@@ -76,7 +79,7 @@ export function Sponsors({ event }: { event: EventConfig }) {
             {t.pastPartnersIntro}
           </p>
           <LogoList
-            logos={PAST_PARTNERS}
+            logos={pastPartners}
             newTab={t.newTab}
             className="flex flex-wrap items-center justify-center gap-10 lg:justify-start lg:gap-14"
             imageClassName="h-10 w-auto object-contain"

@@ -1,25 +1,14 @@
-// ─── Current event ───────────────────────────────────────────────────────────
-// All data of the current event (shown on /) lives here. For the next event:
-// 1. move this config to src/config/archive/<slug>.ts and add a page for it
-//    (see src/app/oss-meetup/page.tsx),
-// 2. add the archived event to src/config/navigation.ts,
-// 3. update this file.
+// ─── Archived event: OSS-Tech-Night (11. Dezember 2026) ───────────────────────
+// Frozen snapshot used by /oss-tech-night.
 
-import { LOGOS } from './shared'
-import { trackable } from './tracking'
-import type { EventConfig, Logo } from './types'
+import { LOGOS } from '../shared'
+import type { EventConfig, Logo } from '../types'
 
-// ─── Partners (current event) ─────────────────────────────────────────────────
+// ─── Partners ────────────────────────────────────────────────────────────────
 
 // "Presented by" in the hero – white logos for the dark background.
 const PRESENTED_BY: Array<Logo> = [
-  {
-    href: 'https://www.l3montree.com/',
-    src: '/l3montree-logo.svg',
-    alt: 'L3montree',
-    width: 158,
-    height: 48,
-  },
+  LOGOS.l3montreeLight,
   LOGOS.devguardLight,
   // Small wordmark – shown larger; the negative margin keeps the bar height.
   { ...LOGOS.ccbLight, heightClassName: 'h-16 -my-2' },
@@ -27,36 +16,12 @@ const PRESENTED_BY: Array<Logo> = [
 
 // "Die Partner dieses Events" – logos for the white background.
 const PARTNERS: Array<Logo> = [
-  {
-    href: 'https://github.com/sebastianbergmann/phpunit',
-    src: '/phpunit-logo.svg',
-    alt: 'PHPUnit',
-    width: 120,
-    height: 48,
-  },
+  LOGOS.phpunit,
   LOGOS.devguard,
   LOGOS.ccb,
-  {
-    href: trackable('https://open-elements.com/'),
-    src: '/open-elements-logo.svg',
-    alt: 'Open Elements',
-    width: 213,
-    height: 48,
-  },
-  {
-    href: trackable('https://www.uni-bonn.de/'),
-    src: '/uni-bonn-logo.svg',
-    alt: 'Universität Bonn',
-    width: 121,
-    height: 48,
-  },
-  {
-    href: trackable('https://www.fkie.fraunhofer.de/'),
-    src: '/fraunhofer-fkie-logo.svg',
-    alt: 'Fraunhofer FKIE',
-    width: 143,
-    height: 48,
-  },
+  LOGOS.openElements,
+  LOGOS.uniBonn,
+  LOGOS.fraunhoferFkie,
 ]
 
 // ─── Talks ───────────────────────────────────────────────────────────────────
@@ -84,7 +49,7 @@ const TALK_VULN_ASSESSMENT = {
 
 // ─── Event ───────────────────────────────────────────────────────────────────
 
-export const EVENT: EventConfig = {
+export const OSS_TECH_NIGHT: EventConfig = {
   lang: 'de',
   name: 'OSS-Tech-Night',
   summary:

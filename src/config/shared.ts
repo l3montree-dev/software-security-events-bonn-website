@@ -128,6 +128,35 @@ export const LOGOS = {
     width: 130,
     height: 48,
   },
+  // Partners of the OSS-Tech-Night (11. Dezember 2026)
+  phpunit: {
+    href: 'https://github.com/sebastianbergmann/phpunit',
+    src: '/phpunit-logo.svg',
+    alt: 'PHPUnit',
+    width: 120,
+    height: 48,
+  },
+  openElements: {
+    href: trackable('https://open-elements.com/'),
+    src: '/open-elements-logo.svg',
+    alt: 'Open Elements',
+    width: 213,
+    height: 48,
+  },
+  uniBonn: {
+    href: trackable('https://www.uni-bonn.de/'),
+    src: '/uni-bonn-logo.svg',
+    alt: 'Universität Bonn',
+    width: 121,
+    height: 48,
+  },
+  fraunhoferFkie: {
+    href: trackable('https://www.fkie.fraunhofer.de/'),
+    src: '/fraunhofer-fkie-logo.svg',
+    alt: 'Fraunhofer FKIE',
+    width: 143,
+    height: 48,
+  },
 }
 
 // "Vergangene Partner" – one list, shown identically on every event page.
@@ -151,6 +180,10 @@ export const PAST_PARTNERS: Array<Logo> = [
   LOGOS.anykey,
   LOGOS.brl,
   LOGOS.euOssWeek,
+  LOGOS.phpunit,
+  LOGOS.openElements,
+  LOGOS.uniBonn,
+  LOGOS.fraunhoferFkie,
 ]
 
 export const DIGITALHUB_PRESENTERS = [

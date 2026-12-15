@@ -1,7 +1,12 @@
-// ─── Upcoming event: Cybersecurity in Defence 2.0 (20. Januar 2027) ─────────
+// ─── Current event: Cybersecurity in Defence 2.0 (20. Januar 2027) ──────────
+// All data of the current event (shown on /) lives here. For the next event:
+// 1. move this config to src/config/archive/<slug>.ts and add a page for it
+//    (see src/app/oss-tech-night/page.tsx),
+// 2. add the archived event to PAST_EVENT_LINKS in src/config/navigation.ts,
+// 3. update this file.
 
-import { LOGOS, OSS_BONN_FAQS } from '../shared'
-import type { EventConfig } from '../types'
+import { LOGOS, OSS_BONN_FAQS } from './shared'
+import type { EventConfig } from './types'
 
 const partners = [
   LOGOS.digitalhub,
@@ -11,7 +16,7 @@ const partners = [
   LOGOS.devguard,
 ]
 
-export const CYBER_DEFENCE_2: EventConfig = {
+export const EVENT: EventConfig = {
   lang: 'de',
   name: 'Cybersecurity in Defence 2.0',
   summary:
@@ -45,9 +50,7 @@ export const CYBER_DEFENCE_2: EventConfig = {
     name: 'DIGITALHUB.DE, Am Hauptbahnhof 6, 53111 Bonn',
     mapsUrl: 'https://maps.app.goo.gl/9Lu7pS17AHp5wn31A',
   },
-  // TODO: Ticket-Link eintragen. Solange leer, zeigt die Seite
-  // "Tickets in Kürze verfügbar" statt des Ticket-Buttons.
-  ticketUrl: '',
+  ticketUrl: 'https://pretix.eu/l3montree/cyber-defence-2/',
   talksLabel: 'Impulsvorträge',
   // TODO: Talk-Titel und Beschreibungen eintragen, sobald sie feststehen.
   talks: [
@@ -60,14 +63,32 @@ export const CYBER_DEFENCE_2: EventConfig = {
     eyebrow: 'Cybersecurity in Defence 2.0',
     intro:
       'Wir freuen uns auf spannende Vorträge und interessante Diskussionen!',
-    // TODO: Speaker*innen eintragen (Profilbild nach /public legen).
-    list: [1, 2, 3, 4].map((n) => ({
-      name: `Speaker*in #${n}`,
-      role: 'Wird in Kürze bekannt gegeben',
-      imageUrl: '/dummy_person_dark.png',
-      topic: `Talk #${n}`,
-      topicSubtitle: 'Thema folgt in Kürze',
-    })),
+    // TODO: Weitere Speaker*innen eintragen (Profilbild nach /public legen)
+    // und Guido Schultes Talk-Titel ergänzen.
+    list: [
+      {
+        name: 'Guido Schulte',
+        role: 'CISO',
+        company: { name: 'BWI GmbH', href: LOGOS.bwi.href },
+        imageUrl: '/profilbild_guido_schulte.jpg',
+        topic: 'Talk #1',
+        topicSubtitle: 'Thema folgt in Kürze',
+        links: [
+          {
+            href: LOGOS.cir.href,
+            label: 'Ehem. CISOBw und UAbtLtr SichhMgmt CIR/Bw, Bundeswehr',
+            kind: 'role',
+          },
+        ],
+      },
+      ...[2, 3, 4].map((n) => ({
+        name: `Speaker*in #${n}`,
+        role: 'Wird in Kürze bekannt gegeben',
+        imageUrl: '/dummy_person_dark.png',
+        topic: `Talk #${n}`,
+        topicSubtitle: 'Thema folgt in Kürze',
+      })),
+    ],
   },
   topic: {
     eyebrow: 'Wissen allein reicht nicht!',

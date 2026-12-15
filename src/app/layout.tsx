@@ -37,6 +37,12 @@ export const metadata: Metadata = {
 
 const env = process.env.NODE_ENV
 
+// EVENT.location.name has the form "Name, Straße, PLZ Ort"
+const [placeName, streetAddress, postalAndCity = ''] = EVENT.location.name
+  .split(',')
+  .map((part) => part.trim())
+const [postalCode, ...city] = postalAndCity.split(' ')
+
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Event',
@@ -47,12 +53,12 @@ const structuredData = {
   eventStatus: 'https://schema.org/EventScheduled',
   location: {
     '@type': 'Place',
-    name: 'L3montree HQ',
+    name: placeName,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Markt 3',
-      addressLocality: 'Bonn',
-      postalCode: '53111',
+      streetAddress,
+      addressLocality: city.join(' '),
+      postalCode,
       addressRegion: 'NRW',
       addressCountry: 'DE',
     },

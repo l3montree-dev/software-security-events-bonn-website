@@ -19,6 +19,12 @@ const nextConfig = {
   images: {
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  // Cybersecurity in Defence 2.0 used to live at /cyber-defence-2 and is now the
+  // landing page. Temporary (307) on purpose: once the event is archived, the
+  // page can come back at this URL.
+  async redirects() {
+    return [{ source: '/cyber-defence-2', destination: '/', permanent: false }]
+  },
   async headers() {
     return [
       {
